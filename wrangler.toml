@@ -1,0 +1,11 @@
+name = "alhayatul-mustaqeem-audio"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[r2_buckets]]
+binding = "AUDIO_BUCKET"
+bucket_name = "alhayatul-mustaqeem-audio"
+
+[vars]
+ALLOWED_ORIGIN = "https://alhayatulm.vercel.app"
+ADMIN_USERNAME = "abdullah"

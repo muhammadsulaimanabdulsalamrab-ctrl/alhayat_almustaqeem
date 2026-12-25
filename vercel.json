@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/upload", "destination": "/upload.html" },
+    { "source": "/setup", "destination": "/setup.html" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [ { "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }, { "key": "X-Frame-Options", "value": "SAMEORIGIN" } ] },
+    { "source": "/(.*\\.html)", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] }
+  ]
+}
