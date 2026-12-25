@@ -1,31 +1,32 @@
 # Al Hayatul Mustaqeem
 
-A separate static Qur’an and Islamic learning website for reading, recitation, du’as, hadith, and stories. It credits Mansoor, with help from Shaik Abdullah.
+A separate responsive Qur’an and Islamic learning website for reading, recitation, du’as, hadith, and stories. Credits: “Made by Mansoor · With help from Shaik Abdullah.”
 
 ## Website
 
-- Responsive English and Urdu Qur’an translations
-- All 114 surahs and full Arabic text from Quran.com v4
-- Per-ayah and continuous surah playback using EveryAyah recitations
-- Four selectable reciters
-- Searchable du’as, hadith, and prophet stories from the An Nur project datasets
-- Private `/upload` recitation studio with direct MP3 upload and microphone recording (browser WebM audio)
+- English and Urdu Qur’an translations, all 114 surahs, Arabic text from Quran.com v4
+- Per-ayah and full-surah recitation with four EveryAyah reciters
+- Searchable du’as, hadith, and prophet stories
 - Dark mode and mobile layouts
+- Private `/upload` studio with MP3 upload and browser recording
+- Audio stored in a private Backblaze B2 bucket
 
-## Separate repository
+## Deploy to Vercel
 
-This folder is its own Git repository. Deploy its root directory to Vercel as project `alhayatulm`. The expected production URL is `https://alhayatulm.vercel.app`.
+Connect this repository to Vercel with the repository root as the project root, no build command, and `./` as the output directory. Add these Production environment variables before deploying:
 
-## Audio storage
+- `B2_KEY_ID` — Backblaze application key ID
+- `B2_APPLICATION_KEY` — Backblaze application key secret
+- `B2_BUCKET=almustaqeem`
+- `B2_REGION=eu-central-003`
+- `ADMIN_USERNAME=abdullah`
+- `ADMIN_PASSWORD` — set privately in Vercel; never commit it
+- `APP_ORIGIN=https://alhayatulm.vercel.app`
 
-The upload studio requires a Cloudflare R2 bucket and the Cloudflare Worker in `worker.js`. Follow [`setup.html`](setup.html) (or open `/setup` after deployment). The R2 bucket must remain private; the Worker handles public audio streaming and authenticated uploads. The Worker username is configured as `abdullah`. Store `ADMIN_PASSWORD` and `SESSION_SECRET` as Worker secrets. Do not commit credentials.
+Use a Backblaze application key restricted to the `almustaqeem` bucket with list, read, write, and bucket CORS configuration permissions. The bucket stays private; the API creates short-lived signed upload and playback URLs. On the first successful studio login, the API applies bucket CORS for the configured site origin. More detail is available at `/setup` after deployment.
 
-The studio username can be set to `abdullah`; enter its password directly at the Cloudflare Worker secret prompt. Do not save that password in this repository. The initial front-end Worker URL is a placeholder in `hayat.js` and `studio.js`; replace it with the deployed `workers.dev` URL and deploy the site again. R2 usage is bounded by Cloudflare’s free tier and can incur charges above included quotas.
+Studio: `/upload`.
 
-## Content and APIs
+## APIs
 
-- Qur’an Arabic and translation: Quran.com v4 API, English translation 131 and Urdu translation 97
-- Per-ayah audio: EveryAyah.com public recitation files
-- Du’as, hadith, stories, and surah metadata: included datasets from An Nur
-
-Audio translations, hadith, and story content should be reviewed by a knowledgeable person before publication. Credit on the website: “Made by Mansoor · With help from Shaik Abdullah.”
+Qur’an text and translations use the free Quran.com v4 API (English translation 131, Urdu translation 97). Per-ayah recitation files use EveryAyah.com. Islamic learning datasets are bundled from the An Nur project and should be reviewed by a knowledgeable person before publication.
